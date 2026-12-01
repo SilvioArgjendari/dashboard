@@ -56,5 +56,9 @@ function escapeHtml(str) {
   // then read back innerHTML which gives us the escaped version.
   const div = document.createElement('div');
   div.textContent = String(str);
-  return div.innerHTML;
+  // textContent/innerHTML escapes text nodes, but leaves quotes untouched.
+  // Escape them explicitly so the result is also safe in quoted attributes.
+  return div.innerHTML
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }

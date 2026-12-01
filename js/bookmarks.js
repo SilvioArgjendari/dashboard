@@ -81,11 +81,10 @@ function renderBookmarks() {
 
   list.innerHTML = bookmarks.map((bm) => {
     const favicon = getFaviconUrl(bm.url);
-    // The href uses the raw validated URL. escapeHtml() is used only for
-    // text that appears visibly, not for the href (which takes a URL string).
+    // Validate the protocol, then escape the URL for its quoted HTML attribute.
     return `
       <li class="bookmark-item">
-        <a class="bookmark-link" href="${bm.url}" target="_blank" rel="noopener noreferrer">
+        <a class="bookmark-link" href="${escapeHtml(bm.url)}" target="_blank" rel="noopener noreferrer">
           ${favicon ? `<img class="bookmark-favicon" src="${favicon}" alt="" onerror="this.style.display='none'">` : ''}
           <span>${escapeHtml(bm.name)}</span>
         </a>
